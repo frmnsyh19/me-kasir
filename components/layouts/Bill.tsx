@@ -3,6 +3,9 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { Button } from "../ui/button";
 import { Trash2 } from "lucide-react";
+import { ModalKasir } from "../ui/ModalKasir";
+import { useFormikCreateTransaksi } from "@/service/form/useFormikCreateTransaksi";
+import { useMutatteTranskasi } from "@/service/tanstackQuery/mutate/useMutatteTranskasi";
 
 type productItems = {
   id: number;
@@ -26,52 +29,6 @@ export type PaymentResult = {
 const QRIS_IMAGE = "/qris.png"; // sementara: taruh gambar QR di folder public
 const QUICK_AMOUNTS = [20000, 50000, 100000];
 const rp = (n: number) => `Rp ${n.toLocaleString("id-ID")}`;
-
-const Modal = ({
-  open,
-  onClose,
-  title,
-  children,
-}: {
-  open: boolean;
-  onClose: () => void;
-  title: string;
-  children: React.ReactNode;
-}) => {
-  useEffect(() => {
-    if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
-    window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
-  }, [open, onClose]);
-
-  if (!open) return null;
-
-  return (
-    <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4"
-      onClick={onClose}
-    >
-      <div
-        className="max-h-[90vh] w-full max-w-md overflow-y-auto rounded-2xl bg-white shadow-xl"
-        onClick={(e) => e.stopPropagation()}
-      >
-        <div className="flex items-center justify-between border-b px-5 py-3">
-          <h2 className="text-base font-semibold text-slate-800">{title}</h2>
-          <button
-            type="button"
-            onClick={onClose}
-            className="rounded-lg px-2 py-1 text-slate-400 hover:bg-slate-100"
-            aria-label="Tutup"
-          >
-            ✕
-          </button>
-        </div>
-        {children}
-      </div>
-    </div>
-  );
-};
 
 export const Bill = ({
   product,
@@ -107,10 +64,21 @@ export const Bill = ({
     setModal("detail");
   };
 
+  const { mutate, data: transaksi } = useMutatteTranskasi();
+
   const finish = (result: Omit<PaymentResult, "paidAt">) => {
     onPaid?.({ ...result, paidAt: new Date() });
+    mutate({
+      total: total,
+      paymentMethod: method,
+      cashrow: Number(cashRaw),
+      productItem: product,
+    });
+
     close();
   };
+
+  console.log(transaksi, "transaksi");
 
   const dateText = openedAt
     ? openedAt.toLocaleString("id-ID", {
@@ -118,6 +86,8 @@ export const Bill = ({
         timeStyle: "short",
       })
     : "";
+
+  const formik = useFormikCreateTransaksi();
 
   return (
     <div className="lg:flex hidden h-full w-full flex-col bg-white font-mono text-sm text-slate-700">
@@ -195,7 +165,7 @@ export const Bill = ({
       </div>
 
       {/* Modal 1: detail bill + metode pembayaran */}
-      <Modal
+      <ModalKasir
         open={modal === "detail"}
         onClose={close}
         title="Detail Pembayaran"
@@ -244,6 +214,12 @@ export const Bill = ({
             <div className="mt-3 flex justify-between border-t border-dashed border-slate-300 pt-3 font-bold">
               <span>TOTAL</span>
               <span>{rp(total)}</span>
+              <input
+                type="hidden"
+                name="total"
+                value={formik.values.total}
+                onChange={() => formik.setFieldValue("total", total)}
+              />
             </div>
           </div>
 
@@ -342,10 +318,14 @@ export const Bill = ({
             </div>
           )}
         </div>
-      </Modal>
+      </ModalKasir>
 
       {/* Modal 2: QRIS */}
-      <Modal open={modal === "qris"} onClose={close} title="Pembayaran QRIS">
+      <ModalKasir
+        open={modal === "qris"}
+        onClose={close}
+        title="Pembayaran QRIS"
+      >
         <div className="flex flex-col items-center gap-4 p-5">
           <p className="text-sm text-slate-500">Total yang harus dibayar</p>
           <p className="text-2xl font-bold text-slate-800">{rp(total)}</p>
@@ -376,7 +356,7 @@ export const Bill = ({
             </button>
           </div>
         </div>
-      </Modal>
+      </ModalKasir>
     </div>
   );
 };

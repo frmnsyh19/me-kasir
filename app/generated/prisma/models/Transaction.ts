@@ -29,11 +29,15 @@ export type AggregateTransaction = {
 export type TransactionAvgAggregateOutputType = {
   id: number | null
   total: number | null
+  moneyReceived: number | null
+  change: number | null
 }
 
 export type TransactionSumAggregateOutputType = {
   id: number | null
   total: number | null
+  moneyReceived: number | null
+  change: number | null
 }
 
 export type TransactionMinAggregateOutputType = {
@@ -41,6 +45,9 @@ export type TransactionMinAggregateOutputType = {
   total: number | null
   status: string | null
   createdAt: Date | null
+  paymentMethod: string | null
+  moneyReceived: number | null
+  change: number | null
   userId: string | null
 }
 
@@ -49,6 +56,9 @@ export type TransactionMaxAggregateOutputType = {
   total: number | null
   status: string | null
   createdAt: Date | null
+  paymentMethod: string | null
+  moneyReceived: number | null
+  change: number | null
   userId: string | null
 }
 
@@ -57,6 +67,9 @@ export type TransactionCountAggregateOutputType = {
   total: number
   status: number
   createdAt: number
+  paymentMethod: number
+  moneyReceived: number
+  change: number
   userId: number
   _all: number
 }
@@ -65,11 +78,15 @@ export type TransactionCountAggregateOutputType = {
 export type TransactionAvgAggregateInputType = {
   id?: true
   total?: true
+  moneyReceived?: true
+  change?: true
 }
 
 export type TransactionSumAggregateInputType = {
   id?: true
   total?: true
+  moneyReceived?: true
+  change?: true
 }
 
 export type TransactionMinAggregateInputType = {
@@ -77,6 +94,9 @@ export type TransactionMinAggregateInputType = {
   total?: true
   status?: true
   createdAt?: true
+  paymentMethod?: true
+  moneyReceived?: true
+  change?: true
   userId?: true
 }
 
@@ -85,6 +105,9 @@ export type TransactionMaxAggregateInputType = {
   total?: true
   status?: true
   createdAt?: true
+  paymentMethod?: true
+  moneyReceived?: true
+  change?: true
   userId?: true
 }
 
@@ -93,6 +116,9 @@ export type TransactionCountAggregateInputType = {
   total?: true
   status?: true
   createdAt?: true
+  paymentMethod?: true
+  moneyReceived?: true
+  change?: true
   userId?: true
   _all?: true
 }
@@ -188,6 +214,9 @@ export type TransactionGroupByOutputType = {
   total: number
   status: string
   createdAt: Date
+  paymentMethod: string | null
+  moneyReceived: number | null
+  change: number | null
   userId: string | null
   _count: TransactionCountAggregateOutputType | null
   _avg: TransactionAvgAggregateOutputType | null
@@ -219,6 +248,9 @@ export type TransactionWhereInput = {
   total?: Prisma.IntFilter<"Transaction"> | number
   status?: Prisma.StringFilter<"Transaction"> | string
   createdAt?: Prisma.DateTimeFilter<"Transaction"> | Date | string
+  paymentMethod?: Prisma.StringNullableFilter<"Transaction"> | string | null
+  moneyReceived?: Prisma.IntNullableFilter<"Transaction"> | number | null
+  change?: Prisma.IntNullableFilter<"Transaction"> | number | null
   userId?: Prisma.StringNullableFilter<"Transaction"> | string | null
   transactionItems?: Prisma.TransactionItemListRelationFilter
   user?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
@@ -229,6 +261,9 @@ export type TransactionOrderByWithRelationInput = {
   total?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  paymentMethod?: Prisma.SortOrderInput | Prisma.SortOrder
+  moneyReceived?: Prisma.SortOrderInput | Prisma.SortOrder
+  change?: Prisma.SortOrderInput | Prisma.SortOrder
   userId?: Prisma.SortOrderInput | Prisma.SortOrder
   transactionItems?: Prisma.TransactionItemOrderByRelationAggregateInput
   user?: Prisma.UserOrderByWithRelationInput
@@ -242,6 +277,9 @@ export type TransactionWhereUniqueInput = Prisma.AtLeast<{
   total?: Prisma.IntFilter<"Transaction"> | number
   status?: Prisma.StringFilter<"Transaction"> | string
   createdAt?: Prisma.DateTimeFilter<"Transaction"> | Date | string
+  paymentMethod?: Prisma.StringNullableFilter<"Transaction"> | string | null
+  moneyReceived?: Prisma.IntNullableFilter<"Transaction"> | number | null
+  change?: Prisma.IntNullableFilter<"Transaction"> | number | null
   userId?: Prisma.StringNullableFilter<"Transaction"> | string | null
   transactionItems?: Prisma.TransactionItemListRelationFilter
   user?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
@@ -252,6 +290,9 @@ export type TransactionOrderByWithAggregationInput = {
   total?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  paymentMethod?: Prisma.SortOrderInput | Prisma.SortOrder
+  moneyReceived?: Prisma.SortOrderInput | Prisma.SortOrder
+  change?: Prisma.SortOrderInput | Prisma.SortOrder
   userId?: Prisma.SortOrderInput | Prisma.SortOrder
   _count?: Prisma.TransactionCountOrderByAggregateInput
   _avg?: Prisma.TransactionAvgOrderByAggregateInput
@@ -268,6 +309,9 @@ export type TransactionScalarWhereWithAggregatesInput = {
   total?: Prisma.IntWithAggregatesFilter<"Transaction"> | number
   status?: Prisma.StringWithAggregatesFilter<"Transaction"> | string
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"Transaction"> | Date | string
+  paymentMethod?: Prisma.StringNullableWithAggregatesFilter<"Transaction"> | string | null
+  moneyReceived?: Prisma.IntNullableWithAggregatesFilter<"Transaction"> | number | null
+  change?: Prisma.IntNullableWithAggregatesFilter<"Transaction"> | number | null
   userId?: Prisma.StringNullableWithAggregatesFilter<"Transaction"> | string | null
 }
 
@@ -275,6 +319,9 @@ export type TransactionCreateInput = {
   total: number
   status?: string
   createdAt?: Date | string
+  paymentMethod?: string | null
+  moneyReceived?: number | null
+  change?: number | null
   transactionItems?: Prisma.TransactionItemCreateNestedManyWithoutTransactionInput
   user?: Prisma.UserCreateNestedOneWithoutTransactionsInput
 }
@@ -284,6 +331,9 @@ export type TransactionUncheckedCreateInput = {
   total: number
   status?: string
   createdAt?: Date | string
+  paymentMethod?: string | null
+  moneyReceived?: number | null
+  change?: number | null
   userId?: string | null
   transactionItems?: Prisma.TransactionItemUncheckedCreateNestedManyWithoutTransactionInput
 }
@@ -292,6 +342,9 @@ export type TransactionUpdateInput = {
   total?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  paymentMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  moneyReceived?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  change?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   transactionItems?: Prisma.TransactionItemUpdateManyWithoutTransactionNestedInput
   user?: Prisma.UserUpdateOneWithoutTransactionsNestedInput
 }
@@ -301,6 +354,9 @@ export type TransactionUncheckedUpdateInput = {
   total?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  paymentMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  moneyReceived?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  change?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   transactionItems?: Prisma.TransactionItemUncheckedUpdateManyWithoutTransactionNestedInput
 }
@@ -310,6 +366,9 @@ export type TransactionCreateManyInput = {
   total: number
   status?: string
   createdAt?: Date | string
+  paymentMethod?: string | null
+  moneyReceived?: number | null
+  change?: number | null
   userId?: string | null
 }
 
@@ -317,6 +376,9 @@ export type TransactionUpdateManyMutationInput = {
   total?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  paymentMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  moneyReceived?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  change?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
 }
 
 export type TransactionUncheckedUpdateManyInput = {
@@ -324,6 +386,9 @@ export type TransactionUncheckedUpdateManyInput = {
   total?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  paymentMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  moneyReceived?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  change?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
@@ -332,12 +397,17 @@ export type TransactionCountOrderByAggregateInput = {
   total?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  paymentMethod?: Prisma.SortOrder
+  moneyReceived?: Prisma.SortOrder
+  change?: Prisma.SortOrder
   userId?: Prisma.SortOrder
 }
 
 export type TransactionAvgOrderByAggregateInput = {
   id?: Prisma.SortOrder
   total?: Prisma.SortOrder
+  moneyReceived?: Prisma.SortOrder
+  change?: Prisma.SortOrder
 }
 
 export type TransactionMaxOrderByAggregateInput = {
@@ -345,6 +415,9 @@ export type TransactionMaxOrderByAggregateInput = {
   total?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  paymentMethod?: Prisma.SortOrder
+  moneyReceived?: Prisma.SortOrder
+  change?: Prisma.SortOrder
   userId?: Prisma.SortOrder
 }
 
@@ -353,12 +426,17 @@ export type TransactionMinOrderByAggregateInput = {
   total?: Prisma.SortOrder
   status?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
+  paymentMethod?: Prisma.SortOrder
+  moneyReceived?: Prisma.SortOrder
+  change?: Prisma.SortOrder
   userId?: Prisma.SortOrder
 }
 
 export type TransactionSumOrderByAggregateInput = {
   id?: Prisma.SortOrder
   total?: Prisma.SortOrder
+  moneyReceived?: Prisma.SortOrder
+  change?: Prisma.SortOrder
 }
 
 export type TransactionScalarRelationFilter = {
@@ -436,6 +514,9 @@ export type TransactionCreateWithoutTransactionItemsInput = {
   total: number
   status?: string
   createdAt?: Date | string
+  paymentMethod?: string | null
+  moneyReceived?: number | null
+  change?: number | null
   user?: Prisma.UserCreateNestedOneWithoutTransactionsInput
 }
 
@@ -444,6 +525,9 @@ export type TransactionUncheckedCreateWithoutTransactionItemsInput = {
   total: number
   status?: string
   createdAt?: Date | string
+  paymentMethod?: string | null
+  moneyReceived?: number | null
+  change?: number | null
   userId?: string | null
 }
 
@@ -467,6 +551,9 @@ export type TransactionUpdateWithoutTransactionItemsInput = {
   total?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  paymentMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  moneyReceived?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  change?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   user?: Prisma.UserUpdateOneWithoutTransactionsNestedInput
 }
 
@@ -475,6 +562,9 @@ export type TransactionUncheckedUpdateWithoutTransactionItemsInput = {
   total?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  paymentMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  moneyReceived?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  change?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
 }
 
@@ -482,6 +572,9 @@ export type TransactionCreateWithoutUserInput = {
   total: number
   status?: string
   createdAt?: Date | string
+  paymentMethod?: string | null
+  moneyReceived?: number | null
+  change?: number | null
   transactionItems?: Prisma.TransactionItemCreateNestedManyWithoutTransactionInput
 }
 
@@ -490,6 +583,9 @@ export type TransactionUncheckedCreateWithoutUserInput = {
   total: number
   status?: string
   createdAt?: Date | string
+  paymentMethod?: string | null
+  moneyReceived?: number | null
+  change?: number | null
   transactionItems?: Prisma.TransactionItemUncheckedCreateNestedManyWithoutTransactionInput
 }
 
@@ -527,6 +623,9 @@ export type TransactionScalarWhereInput = {
   total?: Prisma.IntFilter<"Transaction"> | number
   status?: Prisma.StringFilter<"Transaction"> | string
   createdAt?: Prisma.DateTimeFilter<"Transaction"> | Date | string
+  paymentMethod?: Prisma.StringNullableFilter<"Transaction"> | string | null
+  moneyReceived?: Prisma.IntNullableFilter<"Transaction"> | number | null
+  change?: Prisma.IntNullableFilter<"Transaction"> | number | null
   userId?: Prisma.StringNullableFilter<"Transaction"> | string | null
 }
 
@@ -535,12 +634,18 @@ export type TransactionCreateManyUserInput = {
   total: number
   status?: string
   createdAt?: Date | string
+  paymentMethod?: string | null
+  moneyReceived?: number | null
+  change?: number | null
 }
 
 export type TransactionUpdateWithoutUserInput = {
   total?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  paymentMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  moneyReceived?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  change?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   transactionItems?: Prisma.TransactionItemUpdateManyWithoutTransactionNestedInput
 }
 
@@ -549,6 +654,9 @@ export type TransactionUncheckedUpdateWithoutUserInput = {
   total?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  paymentMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  moneyReceived?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  change?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
   transactionItems?: Prisma.TransactionItemUncheckedUpdateManyWithoutTransactionNestedInput
 }
 
@@ -557,6 +665,9 @@ export type TransactionUncheckedUpdateManyWithoutUserInput = {
   total?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.StringFieldUpdateOperationsInput | string
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  paymentMethod?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  moneyReceived?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  change?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
 }
 
 
@@ -595,6 +706,9 @@ export type TransactionSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   total?: boolean
   status?: boolean
   createdAt?: boolean
+  paymentMethod?: boolean
+  moneyReceived?: boolean
+  change?: boolean
   userId?: boolean
   transactionItems?: boolean | Prisma.Transaction$transactionItemsArgs<ExtArgs>
   user?: boolean | Prisma.Transaction$userArgs<ExtArgs>
@@ -606,6 +720,9 @@ export type TransactionSelectCreateManyAndReturn<ExtArgs extends runtime.Types.E
   total?: boolean
   status?: boolean
   createdAt?: boolean
+  paymentMethod?: boolean
+  moneyReceived?: boolean
+  change?: boolean
   userId?: boolean
   user?: boolean | Prisma.Transaction$userArgs<ExtArgs>
 }, ExtArgs["result"]["transaction"]>
@@ -615,6 +732,9 @@ export type TransactionSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.E
   total?: boolean
   status?: boolean
   createdAt?: boolean
+  paymentMethod?: boolean
+  moneyReceived?: boolean
+  change?: boolean
   userId?: boolean
   user?: boolean | Prisma.Transaction$userArgs<ExtArgs>
 }, ExtArgs["result"]["transaction"]>
@@ -624,10 +744,13 @@ export type TransactionSelectScalar = {
   total?: boolean
   status?: boolean
   createdAt?: boolean
+  paymentMethod?: boolean
+  moneyReceived?: boolean
+  change?: boolean
   userId?: boolean
 }
 
-export type TransactionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "total" | "status" | "createdAt" | "userId", ExtArgs["result"]["transaction"]>
+export type TransactionOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "total" | "status" | "createdAt" | "paymentMethod" | "moneyReceived" | "change" | "userId", ExtArgs["result"]["transaction"]>
 export type TransactionInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   transactionItems?: boolean | Prisma.Transaction$transactionItemsArgs<ExtArgs>
   user?: boolean | Prisma.Transaction$userArgs<ExtArgs>
@@ -651,6 +774,9 @@ export type $TransactionPayload<ExtArgs extends runtime.Types.Extensions.Interna
     total: number
     status: string
     createdAt: Date
+    paymentMethod: string | null
+    moneyReceived: number | null
+    change: number | null
     userId: string | null
   }, ExtArgs["result"]["transaction"]>
   composites: {}
@@ -1081,6 +1207,9 @@ export interface TransactionFieldRefs {
   readonly total: Prisma.FieldRef<"Transaction", 'Int'>
   readonly status: Prisma.FieldRef<"Transaction", 'String'>
   readonly createdAt: Prisma.FieldRef<"Transaction", 'DateTime'>
+  readonly paymentMethod: Prisma.FieldRef<"Transaction", 'String'>
+  readonly moneyReceived: Prisma.FieldRef<"Transaction", 'Int'>
+  readonly change: Prisma.FieldRef<"Transaction", 'Int'>
   readonly userId: Prisma.FieldRef<"Transaction", 'String'>
 }
     

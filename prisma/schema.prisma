@@ -36,7 +36,9 @@ model Transaction {
   total     Int
   status    String   @default("pending")
   createdAt DateTime @default(now())
-
+  paymentMethod String?
+  moneyReceived  Int?
+  change Int?
   transactionItems TransactionItem[]
   userId           String?
   user             User?             @relation(fields: [userId], references: [id])

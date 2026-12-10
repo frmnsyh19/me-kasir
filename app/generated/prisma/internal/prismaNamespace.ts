@@ -1083,6 +1083,9 @@ export const TransactionScalarFieldEnum = {
   total: 'total',
   status: 'status',
   createdAt: 'createdAt',
+  paymentMethod: 'paymentMethod',
+  moneyReceived: 'moneyReceived',
+  change: 'change',
   userId: 'userId'
 } as const
 

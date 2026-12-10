@@ -59,34 +59,49 @@ const Chip = ({
 
 export const ProductCard = ({ setItems }: Props) => {
   const [search, setSearch] = useState("");
+  // hanya menyimpan qty: { [idProduk]: qty }
+  const [qtyMap, setQtyMap] = useState<Record<number, number>>({});
+
   // const [items, setItems] = useState<productItems[]>([]);
   const [selectedCategory, setSelectedCategory] = useState<number | "all">(
     "all",
   );
 
-  const { data: product, isPending: loadingProduct } = useGetProduct();
+  const {
+    data: product,
+    isPending: loadingProduct,
+    isSuccess,
+  } = useGetProduct();
 
   const { data: category, isPending: loadingCategory } = useGetCategory();
 
   const categories: CategoryResponse[] = category?.data ?? [];
 
   const filteredProducts = useMemo(() => {
-    const list: ProductResponse[] = Array.isArray(product) ? product : [];
+    const list = Array.isArray(product) ? product : [];
+
     const keyword = search.trim().toLowerCase();
 
-    return list.filter((item) => {
-      const matchCategory =
-        selectedCategory === "all" || item.categoryId === selectedCategory;
-      const matchSearch =
-        !keyword || (item.name ?? "").toLowerCase().includes(keyword);
+    return list
+      .filter((item) => {
+        const matchCategory =
+          selectedCategory === "all" || item.categoryId === selectedCategory;
+        const matchSearch =
+          !keyword || (item.name ?? "").toLowerCase().includes(keyword);
 
-      return matchCategory && matchSearch;
-    });
-  }, [product, search, selectedCategory]);
+        return matchCategory && matchSearch;
+      })
+      .map((item) => ({
+        ...item,
+        qty: qtyMap[item.id] ?? 0,
+      }));
+  }, [product, search, selectedCategory, qtyMap]);
 
   // const handleCategory = (name: string) => {
   //   setIsCategory(name);
   // };
+
+  console.log(filteredProducts, "filter");
 
   if (loadingCategory) {
     return <LoadingBekuBeku show={loadingCategory} />;
@@ -118,12 +133,39 @@ export const ProductCard = ({ setItems }: Props) => {
 
       if (exists) {
         return prev.map((item) =>
-          item.id === productItem.id ? { ...item, qty: item.qty + 1 } : item,
+          item.id === productItem.id
+            ? {
+                id: productItem.id,
+                name: productItem.name,
+                price: productItem.price,
+                stock: productItem.stock,
+                image: productItem.image,
+                qty: item.qty + 1,
+              }
+            : item,
         );
       }
 
-      return [...prev, { ...productItem, qty: 1 }];
+      return [
+        ...prev,
+        {
+          id: productItem.id,
+          name: productItem.name,
+          price: productItem.price,
+          stock: productItem.stock,
+          image: productItem.image,
+          qty: 1,
+        },
+      ];
     });
+
+    setQtyMap((prev) => ({
+      ...prev,
+      [productItem.id]: Math.min(
+        (prev[productItem.id] ?? 0) + 1,
+        productItem.stock,
+      ),
+    }));
   };
 
   // console.log(items);
